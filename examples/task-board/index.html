@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIC task board</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>SIC task board</h1>
+    <p class="lede">Read-only view of SICEscrow tasks on Base mainnet. No wallet, no keys, no backend.</p>
+    <dl class="meta">
+      <div><dt>Contract</dt><dd><a id="contract-link" href="https://basescan.org/address/0x6a156bb17046cb941b79ac7691b242163f98a472">0x6a156bb17046cb941b79ac7691b242163f98a472</a></dd></div>
+      <div><dt>Version</dt><dd id="version">—</dd></div>
+      <div><dt>Tasks</dt><dd id="task-count">—</dd></div>
+      <div><dt>RPC</dt><dd id="rpc-used">—</dd></div>
+    </dl>
+  </header>
+
+  <form id="controls" class="controls">
+    <label>
+      Public RPC
+      <input id="rpc" name="rpc" type="url" spellcheck="false" placeholder="https://base-rpc.publicnode.com">
+    </label>
+    <label>
+      Status
+      <select id="status-filter">
+        <option value="all">All</option>
+      </select>
+    </label>
+    <button type="submit">Refresh</button>
+  </form>
+
+  <p id="status" class="status" role="status">Loading tasks…</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Status</th>
+          <th>Amount (USDC)</th>
+          <th>Deadline (UTC)</th>
+          <th>Relative</th>
+          <th>Poster</th>
+          <th>Worker</th>
+          <th>specHash</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p class="note">Closed tasks clear the stored amount to 0. For those, the original budget is read from the TaskPosted log. Amounts are USDC with 6 decimals.</p>
+  <script src="app.js"></script>
+</body>
+</html>
